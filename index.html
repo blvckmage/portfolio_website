@@ -265,6 +265,7 @@
       <a href="#projects" class="hide-sm">Проекты</a>
       <a href="#education" class="hide-sm">Обучение</a>
       <a href="#learning" class="hide-sm">Цели</a>
+      <a href="#how" class="hide-sm">Как сделано</a>
       <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">◐</button>
     </div>
   </div>
@@ -273,7 +274,7 @@
 <header class="hero wrap" id="top">
   <div class="eyebrow">Алматы · Python · AI · Full-stack</div>
   <h1>Делаю <em>AI-ботов</em>, которые работают на бизнес</h1>
-  <p class="lead">Привет, я Нурдаулет. Пишу чат-ботов, которые записывают клиентов, собирают отчёты и делают рассылки, и админки, через которые ими управляют. Ещё занимаюсь машинным обучением: в дипломе прогнозировал спрос на IT-навыки по реальным вакансиям.</p>
+  <p class="lead">Привет, я Нурдаулет. Пишу чат-ботов, которые записывают клиентов, собирают отчёты и делают рассылки, и админки, через которые ими управляют. Ещё занимаюсь машинным обучением: в дипломе прогнозировал спрос на IT-навыки по реальным вакансиям. Хочу вырасти в AI Product Engineer: делать продукты вместе с AI-инструментами и сам выпускать их в продакшен.</p>
   <div class="hero-cta">
     <a class="btn primary" href="#barbershop">Главный проект →</a>
     <a class="btn" href="https://github.com/blvckmage" target="_blank" rel="noopener">GitHub @blvckmage</a>
@@ -530,19 +531,43 @@
     <div class="eyebrow">Цели</div>
     <h2>Чему хочу научиться дальше</h2>
     <div class="learn">
+      <div class="learn-item"><b>Next.js и полный цикл на Vercel</b><span>Фронт барбершопа я писал на React 19 + TypeScript и деплоил на Vercel. Следующий шаг: App Router, серверные компоненты и API-роуты, чтобы держать фронт и бэкенд в одном проекте.</span></div>
+      <div class="learn-item"><b>Фоновые задачи на Trigger.dev</b><span>Напоминания, NPS и рассылки по расписанию я уже делал на APScheduler. Хочу научиться делать такие задачи с повторами, очередями и наблюдаемостью, а не на одном процессе.</span></div>
+      <div class="learn-item"><b>Firebase и Stripe</b><span>Авторизация и база без своего сервера, платежи и подписки. Без этого бот для записи не превратится в продукт, за который платят.</span></div>
+      <div class="learn-item"><b>Командная разработка</b><span>Ветки, понятные коммиты, pull request и code review. Свои проекты я в основном делал один, теперь хочу научиться работать по процессу вместе с наставником.</span></div>
       <div class="learn-item"><b>Надёжные LLM-агенты в продакшене</b><span>Оценка качества ответов (evals), защита от ошибок в tool-calling, память между сессиями, наблюдаемость. Цель: боты, которым бизнес доверит выручку.</span></div>
       <div class="learn-item"><b>Безопасность и архитектура бэкенда</b><span>JWT, хеширование паролей, rate limiting, нормальная работа с секретами, переход с SQLite на PostgreSQL и Redis. Всё это пункты из чеклиста перед продом барбершопа.</span></div>
-      <div class="learn-item"><b>MLOps</b><span>Чтобы модели вроде дипломной не оставались в ноутбуке: переобучение по расписанию, мониторинг дрейфа, отдача прогнозов через API.</span></div>
-      <div class="learn-item"><b>NLP глубже регулярок</b><span>Эмбеддинги и трансформеры для извлечения и нормализации навыков. Это тема моего текущего исследования.</span></div>
-      <div class="learn-item"><b>Продукт, а не только код</b><span>Упаковать бота для записи как SaaS для салонов и барбершопов: онбординг, биллинг, мультитенантность.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WAS MADE ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">Как сделана эта страница</div>
+    <h2>Собрана вместе с Claude Code</h2>
+    <div class="two">
+      <div class="panel">
+        <ul class="timeline">
+          <li><div class="mono">01 · данные</div><b>Claude Code прочитал мой GitHub</b><p class="muted" style="font-size:14.5px;margin:4px 0 0">Через GitHub API он получил список репозиториев и README, затем открыл локальные проекты: код агента барбершопа, планировщик, n8n-воркфлоу и чеклист деплоя.</p></li>
+          <li><div class="mono">02 · черновик</div><b>Страница одним HTML-файлом</b><p class="muted" style="font-size:14.5px;margin:4px 0 0">Без фреймворков и сборки: светлая и тёмная тема, адаптив, анимированный пример диалога с ботом.</p></li>
+          <li><div class="mono">03 · ревью</div><b>Я проверил и поправил факты</b><p class="muted" style="font-size:14.5px;margin:4px 0 0">AI нашёл места, где он сам додумал детали (описания репозиториев без README, цели). Их я перепроверил и переписал сам.</p></li>
+          <li><div class="mono">04 · git</div><b>Правки через ветку и PR</b><p class="muted" style="font-size:14.5px;margin:4px 0 0">Сначала коммит первой версии, потом ветка <span class="mono">feat/vacancy-focus</span> с изменениями и pull request. Деплой на Vercel.</p></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Как я работаю с AI-инструментами</h3>
+        <p class="muted">Claude Code и похожие инструменты я использую как напарника: он быстро разбирается в незнакомом коде, пишет первый вариант и находит ошибки. Решения и проверка остаются за мной. Я читаю каждый diff, запускаю и тестирую результат, а то, что AI мог додумать, сверяю с реальным кодом.</p>
+        <p class="muted" style="margin:0">Так я работал и над барбершопом: перенос логики из n8n на FastAPI, админку на React и разбор интеграции с Alteegio я делал вместе с Claude Code.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <h2>Нужен бот или автоматизация?</h2>
-    <p class="muted" style="max-width:56ch">Если вы тонете в однотипных сообщениях, ручной записи или ежедневных отчётах, напишите мне. Скорее всего, это можно автоматизировать.</p>
+    <h2>Ищу команду, где можно расти</h2>
+    <p class="muted" style="max-width:56ch">Хочу работать над реальным продуктом с наставником, выпускать свои функции в продакшен и вырасти в AI Product Engineer. Буду рад пообщаться.</p>
     <div class="contacts">
       <a class="btn primary" href="mailto:nurdaulettastan7@gmail.com">nurdaulettastan7@gmail.com</a>
       <a class="btn" href="https://github.com/blvckmage" target="_blank" rel="noopener">GitHub</a>
