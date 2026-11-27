@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нурдаулет — разработчик</title>
+<meta name="description" content="Разработчик AI-чатботов, бизнес-автоматизации и ML-проектов. Алматы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #efece4;
+    --text: #17171a;
+    --muted: #5d5d66;
+    --line: #dcd8cd;
+    --accent: #1f8a5b;
+    --accent-soft: #dff1e7;
+    --accent-2: #c2541d;
+    --bubble-in: #ffffff;
+    --bubble-out: #d9fdd3;
+    --chat-bg: #ece5dd;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1012;
+      --surface: #17181c;
+      --surface-2: #1e2025;
+      --text: #ececef;
+      --muted: #9a9aa6;
+      --line: #2a2c33;
+      --accent: #3ccf8e;
+      --accent-soft: #15382a;
+      --accent-2: #ff8a4c;
+      --bubble-in: #202c33;
+      --bubble-out: #005c4b;
+      --chat-bg: #0b141a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1012;
+    --surface: #17181c;
+    --surface-2: #1e2025;
+    --text: #ececef;
+    --muted: #9a9aa6;
+    --line: #2a2c33;
+    --accent: #3ccf8e;
+    --accent-soft: #15382a;
+    --accent-2: #ff8a4c;
+    --bubble-in: #202c33;
+    --bubble-out: #005c4b;
+    --chat-bg: #0b141a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 12px; }
+  .logo { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: -.01em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 20px; font-size: 14px; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  @media (max-width: 640px) { .nav-links a.hide-sm { display: none; } }
+  .theme-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 15px;
+  }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; }
+  .eyebrow { font: 500 13px/1 "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; }
+  h1 {
+    font-family: "Unbounded", sans-serif; font-weight: 700;
+    font-size: clamp(34px, 6.2vw, 64px); line-height: 1.05; letter-spacing: -.03em;
+    margin: 18px 0 22px; max-width: 14ch;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 60ch; margin: 0; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); background: var(--surface);
+  }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 56px; }
+  @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: var(--surface); padding: 20px; }
+  .stat b { display: block; font-family: "Unbounded", sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: "Unbounded", sans-serif; font-weight: 700;
+    font-size: clamp(24px, 3.6vw, 36px); letter-spacing: -.02em; line-height: 1.15;
+    margin: 10px 0 28px;
+  }
+  h3 { font-size: 18px; margin: 0 0 6px; letter-spacing: -.01em; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+
+  /* featured case */
+  .case {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .case-head { padding: 28px 24px 0; }
+  @media (min-width: 720px) { .case-head { padding: 40px 40px 0; } }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font: 500 12px/1 "JetBrains Mono", monospace; padding: 6px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.orange { background: color-mix(in srgb, var(--accent-2) 15%, transparent); color: var(--accent-2); }
+  .case-title { font-family: "Unbounded", sans-serif; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.02em; margin: 14px 0 10px; line-height: 1.1; }
+  .case-grid { display: grid; gap: 28px; padding: 24px; }
+  @media (min-width: 860px) { .case-grid { grid-template-columns: 1.15fr .85fr; padding: 32px 40px 40px; gap: 40px; } }
+
+  .feature-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 14px; }
+  .feature-list li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+  .feature-list .ico {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--surface-2);
+    display: grid; place-items: center; font-size: 14px;
+  }
+  .feature-list b { display: block; font-weight: 600; }
+  .feature-list span { color: var(--muted); font-size: 14.5px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font: 500 12px/1 "JetBrains Mono", monospace; padding: 6px 9px; border-radius: 6px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+  /* phone chat */
+  .phone {
+    border-radius: 28px; border: 1px solid var(--line); overflow: hidden;
+    background: var(--chat-bg); max-width: 360px; width: 100%; justify-self: center;
+    box-shadow: var(--shadow);
+  }
+  .phone-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--accent); color: #fff; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .phone-top small { display: block; opacity: .85; font-size: 12px; }
+  .chat { padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 420px; }
+  .msg {
+    max-width: 82%; padding: 7px 10px 8px; border-radius: 10px; font-size: 14px; line-height: 1.4;
+    box-shadow: 0 1px 1px rgba(0,0,0,.08); opacity: 0; transform: translateY(6px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .msg.show { opacity: 1; transform: none; }
+  .msg.in { background: var(--bubble-in); align-self: flex-start; border-top-left-radius: 2px; }
+  .msg.out { background: var(--bubble-out); align-self: flex-end; border-top-right-radius: 2px; }
+  .msg .tool { display: block; font: 500 11px/1.3 "JetBrains Mono", monospace; color: var(--muted); margin-bottom: 3px; }
+  .slots { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .slots i { font-style: normal; font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); }
+
+  /* pipeline */
+  .pipeline { display: grid; gap: 8px; margin: 8px 0 28px; }
+  @media (min-width: 720px) { .pipeline { grid-template-columns: repeat(5, 1fr); gap: 0; } }
+  .step { background: var(--surface-2); border: 1px solid var(--line); padding: 14px; position: relative; }
+  @media (min-width: 720px) {
+    .step { border-right: none; }
+    .step:first-child { border-radius: 12px 0 0 12px; }
+    .step:last-child { border-radius: 0 12px 12px 0; border-right: 1px solid var(--line); }
+  }
+  @media (max-width: 719px) { .step { border-radius: 12px; } }
+  .step .n { font: 500 11px/1 "JetBrains Mono", monospace; color: var(--accent); }
+  .step b { display: block; font-size: 14px; margin: 6px 0 2px; }
+  .step span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
+
+  .evolution { display: grid; gap: 12px; }
+  @media (min-width: 720px) { .evolution { grid-template-columns: 1fr 1fr; } }
+  .evo { border: 1px dashed var(--line); border-radius: 14px; padding: 16px; }
+  .evo.now { border-style: solid; border-color: var(--accent); }
+  .evo .mono { color: var(--muted); }
+
+  /* secondary AI project card */
+  .slot-card {
+    margin-top: 20px; border: 1px solid var(--line); border-radius: 24px; padding: 28px 24px;
+    background: var(--surface); display: grid; gap: 18px;
+  }
+  @media (min-width: 720px) { .slot-card { padding: 32px 40px; grid-template-columns: 1fr 1fr; align-items: start; } }
+
+  /* grid projects */
+  .group { margin-bottom: 40px; }
+  .group-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .group-title h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .cards { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h4 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; gap: 8px; }
+  .card h4 .arrow { color: var(--muted); font-weight: 400; }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .lang { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* two col */
+  .two { display: grid; gap: 20px; }
+  @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline li { padding: 0 0 22px 24px; position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+  .timeline li::after { content: ""; position: absolute; left: 8px; top: 20px; bottom: 0; width: 1px; background: var(--line); }
+  .timeline li:last-child::after { display: none; }
+  .timeline .mono { color: var(--muted); }
+
+  .interests { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .interests { grid-template-columns: repeat(2, 1fr); } }
+  .interest { padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .interest .big { font-size: 22px; }
+  .interest b { display: block; margin: 8px 0 4px; }
+  .interest span { font-size: 14px; color: var(--muted); }
+
+  .learn { display: grid; gap: 10px; }
+  .learn-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .learn-item span { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; grid-column: 1 / -1; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; }
+  footer h2 { margin-bottom: 14px; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .msg { transition: none; opacity: 1; transform: none; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">nurdaulet<span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#barbershop">Кейс</a>
+      <a href="#projects" class="hide-sm">Проекты</a>
+      <a href="#education" class="hide-sm">Обучение</a>
+      <a href="#learning" class="hide-sm">Цели</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="eyebrow">Алматы · Python · AI · Full-stack</div>
+  <h1>Делаю <em>AI-ботов</em>, которые работают на бизнес</h1>
+  <p class="lead">Привет, я Нурдаулет. Пишу чат-ботов, которые записывают клиентов, собирают отчёты и делают рассылки, и админки, через которые ими управляют. Ещё занимаюсь машинным обучением: в дипломе прогнозировал спрос на IT-навыки по реальным вакансиям.</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#barbershop">Главный проект →</a>
+    <a class="btn" href="https://github.com/blvckmage" target="_blank" rel="noopener">GitHub @blvckmage</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>20</b><span>публичных репозиториев</span></div>
+    <div class="stat"><b>2021</b><span>на GitHub с декабря</span></div>
+    <div class="stat"><b>7</b><span>инструментов у AI-агента барбершопа</span></div>
+    <div class="stat"><b>R² 0.93</b><span>точность модели в дипломе</span></div>
+  </div>
+</header>
+
+<!-- ============ FEATURED ============ -->
+<section id="barbershop">
+  <div class="wrap">
+    <div class="eyebrow">Главный проект</div>
+    <h2>AI-администратор для барбершопа</h2>
+
+    <article class="case">
+      <div class="case-head">
+        <span class="badge">● WhatsApp · OpenAI · Alteegio CRM</span>
+        <div class="case-title">KHAN Barbershop</div>
+        <p class="muted" style="max-width:62ch">Барбершоп в Алматы, где клиенты записываются через WhatsApp. Раньше на сообщения отвечал администратор. Теперь бот сам подбирает мастера, услугу и свободное время, создаёт запись в CRM, а потом напоминает о визите и собирает отзыв.</p>
+      </div>
+
+      <div class="case-grid">
+        <div>
+          <ul class="feature-list">
+            <li><div class="ico">🤖</div><div><b>Агент с tool-calling</b><span>GPT-4.1-mini вызывает 7 функций: список мастеров, услуги мастера, свободные даты и слоты, доступные мастера на нужное время и создание записи. Пока клиент выбирает, контекст записи хранится в сессии.</span></div></li>
+            <li><div class="ico">📅</div><div><b>Живые данные из CRM</b><span>Расписание и записи берутся из Alteegio API, справочник мастеров и длительность услуг из Google Sheets (с 5-минутным кэшем).</span></div></li>
+            <li><div class="ico">⏰</div><div><b>Фоновые сценарии</b><span>На APScheduler работают напоминания перед визитом, приглашение прийти снова, сбор NPS после стрижки и рассылки по расписанию через WABA-шаблоны.</span></div></li>
+            <li><div class="ico">📊</div><div><b>Админ-панель</b><span>Дашборд со статистикой, просмотр диалогов и серверных логов в реальном времени (WebSocket), рассылки, включение и выключение бота, исключение мастеров из записи.</span></div></li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python 3.13</span><span class="tag">FastAPI</span><span class="tag">OpenAI API</span>
+            <span class="tag">WhatsApp Cloud API</span><span class="tag">Alteegio API</span><span class="tag">gspread</span>
+            <span class="tag">SQLite</span><span class="tag">APScheduler</span><span class="tag">React 19</span>
+            <span class="tag">TypeScript</span><span class="tag">MUI</span><span class="tag">TanStack Query</span>
+            <span class="tag">Recharts</span><span class="tag">Railway + Vercel</span>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="Пример диалога с ботом">
+          <div class="phone-top">
+            <div class="avatar">KH</div>
+            <div><b>KHAN Barbershop</b><small>бот · онлайн</small></div>
+          </div>
+          <div class="chat" id="chat">
+            <div class="msg out">Салем! Хочу подстричься завтра вечером</div>
+            <div class="msg in"><span class="tool">→ get_available_dates · get_all_staff</span>Здравствуйте! Завтра есть окна у нескольких мастеров. К кому хотите записаться, или подобрать свободного?</div>
+            <div class="msg out">Любой свободный, после 18:00</div>
+            <div class="msg in"><span class="tool">→ get_available_masters · get_available_times</span>Есть такие окна на мужскую стрижку:
+              <div class="slots"><i>18:00</i><i>18:45</i><i>19:30</i></div></div>
+            <div class="msg out">18:45</div>
+            <div class="msg in"><span class="tool">→ create_appointment ✓</span>Готово! Записал вас на завтра в 18:45. Адрес: Момышулы 55. За пару часов пришлю напоминание 💈</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 0 24px 32px;" class="case-foot">
+        <div style="max-width:100%">
+          <h3 style="margin-bottom:12px">Путь сообщения</h3>
+          <div class="pipeline">
+            <div class="step"><div class="n">01</div><b>WhatsApp</b><span>Клиент пишет, Meta шлёт webhook</span></div>
+            <div class="step"><div class="n">02</div><b>FastAPI</b><span>Проверяет, включён ли бот, и подтягивает сессию</span></div>
+            <div class="step"><div class="n">03</div><b>AI-агент</b><span>Цикл tool-calling, пока запись не будет готова</span></div>
+            <div class="step"><div class="n">04</div><b>Alteegio</b><span>Ищет слоты и создаёт запись</span></div>
+            <div class="step"><div class="n">05</div><b>Ответ + лог</b><span>Ответ уходит в WhatsApp, диалог появляется в админке</span></div>
+          </div>
+
+          <h3 style="margin-bottom:12px">Как проект менялся</h3>
+          <div class="evolution">
+            <div class="evo">
+              <div class="mono">v1 · прототип</div>
+              <b>n8n-воркфлоу</b>
+              <p class="muted" style="margin:4px 0 0;font-size:14px">LangChain-агент в n8n на DeepSeek и OpenAI, инструменты на HTTP-запросах и Google Sheets. На нём быстро проверили, что запись через чат вообще работает.</p>
+            </div>
+            <div class="evo now">
+              <div class="mono" style="color:var(--accent)">v2 · сейчас</div>
+              <b>Свой бэкенд + админка</b>
+              <p class="muted" style="margin:4px 0 0;font-size:14px">Перенёс логику на FastAPI, чтобы контролировать промпт и сессии, вести логи, делать рассылки и напоминания. Прод на Railway + Vercel обходится примерно в $5 в месяц.</p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:20px"><a class="btn" href="https://github.com/blvckmage/khan_barbershop" target="_blank" rel="noopener">Репозиторий khan_barbershop →</a></p>
+      </div>
+    </article>
+
+    <div class="slot-card">
+      <div>
+        <span class="badge orange">● Ещё боты</span>
+        <h3 style="margin-top:12px;font-size:22px">Бот для курьеров в Битрикс24</h3>
+        <p class="muted">Курьеры пишут в групповой чат <span class="mono">/готово Накладная №1234</span>. Бот сохраняет факт доставки, а в 18:00 по Астане отправляет заведующему складом сводку за день.</p>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">Bitrix24 REST</span><span class="tag">SQLAlchemy</span><span class="tag">планировщик</span></div>
+        <p style="margin-top:16px"><a class="btn" href="https://github.com/blvckmage/bitrix_chat_bill_collector" target="_blank" rel="noopener">bitrix_chat_bill_collector →</a></p>
+      </div>
+      <div>
+        <h3 style="font-size:22px">Что общего у моих ботов</h3>
+        <p class="muted">Бот не ведёт пустую переписку, а закрывает конкретную задачу: создаёт запись, фиксирует доставку, отправляет отчёт. У каждого есть админка или отчёт для владельца, логи и сценарии по расписанию, поэтому бизнес видит, что именно делает бот.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Проекты</div>
+    <h2>Что ещё есть на GitHub</h2>
+
+    <div class="group">
+      <div class="group-title"><h3>Machine Learning и данные</h3></div>
+      <div class="cards">
+        <a class="card" href="https://github.com/blvckmage/diploma" target="_blank" rel="noopener">
+          <h4>Прогноз спроса на IT-навыки <span class="arrow">↗</span></h4>
+          <p>Дипломная работа. Собрал вакансии с hh.kz, извлёк из текстов больше 60 навыков, разбил их на кластеры через граф совместной встречаемости и прогнозировал Demand Index регрессией (R² ≈ 0.93). Результаты показываются на дашборде в Streamlit.</p>
+          <div class="lang"><i class="dot" style="background:#3572A5"></i>Python · scikit-learn · NetworkX</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/fraud_detection" target="_blank" rel="noopener">
+          <h4>Fraud Detection <span class="arrow">↗</span></h4>
+          <p>MVP системы, которая находит мошеннические финансовые транзакции с помощью XGBoost.</p>
+          <div class="lang"><i class="dot" style="background:#3572A5"></i>Python · XGBoost</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/ai-teacher" target="_blank" rel="noopener">
+          <h4>AI Teacher <span class="arrow">↗</span></h4>
+          <p>Эксперимент с AI-помощником для обучения.</p>
+          <div class="lang"><i class="dot" style="background:#f1e05a"></i>JavaScript</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><h3>CRM и системы для бизнеса</h3></div>
+      <div class="cards">
+        <a class="card" href="https://github.com/blvckmage/uli_platform" target="_blank" rel="noopener">
+          <h4>ULI Platform <span class="arrow">↗</span></h4>
+          <p>Система управления бизнесами, сотрудниками, задачами и финансовыми отчётами с пятью ролями, от главного администратора до сотрудника.</p>
+          <div class="lang"><i class="dot" style="background:#a91e50"></i>EJS · Node.js</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/opalubka_new" target="_blank" rel="noopener">
+          <h4>Опалубка CRM <span class="arrow">↗</span></h4>
+          <p>CRM для учёта аренды опалубки: кто что арендовал, сроки и возвраты.</p>
+          <div class="lang"><i class="dot" style="background:#4F5D95"></i>PHP · SQLite</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/crm_kover" target="_blank" rel="noopener">
+          <h4>CRM Kover <span class="arrow">↗</span></h4>
+          <p>CRM для бизнеса по чистке ковров.</p>
+          <div class="lang"><i class="dot" style="background:#4F5D95"></i>PHP</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><h3>E-commerce и доставка</h3></div>
+      <div class="cards">
+        <a class="card" href="https://github.com/blvckmage/shop_delivery" target="_blank" rel="noopener">
+          <h4>Delivery Shop v2 <span class="arrow">↗</span></h4>
+          <p>Магазин с доставкой продуктов: каталог, корзина, личный кабинет, чат с поддержкой, админка и курьерская доставка.</p>
+          <div class="lang"><i class="dot" style="background:#4F5D95"></i>PHP</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/macel" target="_blank" rel="noopener">
+          <h4>Магазин с заявками в Telegram <span class="arrow">↗</span></h4>
+          <p>Лёгкий интернет-магазин без базы данных, который отправляет заявки сразу в Telegram.</p>
+          <div class="lang"><i class="dot" style="background:#4F5D95"></i>PHP · Telegram API</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/coffee" target="_blank" rel="noopener">
+          <h4>Coffee <span class="arrow">↗</span></h4>
+          <p>Сайт для кофейни.</p>
+          <div class="lang"><i class="dot" style="background:#4F5D95"></i>PHP</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title"><h3>Образование и мобильные приложения</h3></div>
+      <div class="cards">
+        <a class="card" href="https://github.com/blvckmage/mobile_application" target="_blank" rel="noopener">
+          <h4>FizHeat <span class="arrow">↗</span></h4>
+          <p>Приложение на Flutter для изучения физики на казахском языке: материалы, тесты, калькулятор и задания. Есть роли студента и преподавателя.</p>
+          <div class="lang"><i class="dot" style="background:#00B4AB"></i>Flutter</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/logoped_app" target="_blank" rel="noopener">
+          <h4>Logoped App <span class="arrow">↗</span></h4>
+          <p>Приложение для логопедических занятий с детьми: бэкенд, веб-версия и мобильный клиент.</p>
+          <div class="lang"><i class="dot" style="background:#3178c6"></i>TypeScript</div>
+        </a>
+        <a class="card" href="https://github.com/blvckmage/study_platform" target="_blank" rel="noopener">
+          <h4>Study Platform <span class="arrow">↗</span></h4>
+          <p>Учебная платформа с админ-панелью на PostgreSQL.</p>
+          <div class="lang"><i class="dot" style="background:#336790"></i>PLpgSQL · Docker</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERESTS ============ -->
+<section id="interests">
+  <div class="wrap">
+    <div class="eyebrow">Интересы</div>
+    <h2>Что меня цепляет</h2>
+    <div class="interests">
+      <div class="interest"><div class="big">💬</div><b>Разговорный AI для бизнеса</b><span>LLM-агенты, которые не просто болтают, а вызывают реальные API: CRM, мессенджеры, таблицы.</span></div>
+      <div class="interest"><div class="big">⚙️</div><b>Автоматизация рутины</b><span>Напоминания, рассылки, отчёты в 18:00. Всё, что человек делает руками каждый день, можно поручить скрипту.</span></div>
+      <div class="interest"><div class="big">📈</div><b>Данные и прогнозы</b><span>NLP по вакансиям, графы навыков, регрессии, поиск мошенничества. Нравится находить закономерности в реальных данных.</span></div>
+      <div class="interest"><div class="big">🎓</div><b>EdTech</b><span>Приложения для обучения физике, логопедии и учебные платформы. Полезный софт для детей и студентов.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">Обучение</div>
+    <h2>Как я учусь</h2>
+    <div class="two">
+      <div class="panel">
+        <ul class="timeline">
+          <li>
+            <div class="mono">сейчас</div>
+            <b>Исследование: нормализация навыков</b>
+            <p class="muted" style="font-size:14.5px;margin:4px 0 0">Продолжаю тему диплома: делаю обзор литературы о том, как приводить к единому виду названия навыков в вакансиях (React.js, ReactJS и React — это один навык).</p>
+          </li>
+          <li>
+            <div class="mono">2026</div>
+            <b>Дипломная работа</b>
+            <p class="muted" style="font-size:14.5px;margin:4px 0 0">«Разработка модели предиктивной аналитики для прогнозирования востребованных IT-профессий и навыков». Охватывает весь путь: парсинг, NLP, теорию графов, ML-регрессию и дашборд.</p>
+          </li>
+          <li>
+            <div class="mono">2021 →</div>
+            <b>Учусь на реальных заказах</b>
+            <p class="muted" style="font-size:14.5px;margin:4px 0 0">Каждый проект для бизнеса — новый стек: PHP-CRM, затем Node.js и React, Flutter, FastAPI и интеграции с WhatsApp, Bitrix24 и Alteegio.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Стек, с которым работаю</h3>
+        <p class="muted" style="font-size:14px">По репозиториям на GitHub</p>
+        <div style="display:grid;gap:14px;margin-top:14px">
+          <div><b style="font-size:14px">Backend</b><div class="tags" style="margin-top:6px"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PHP</span><span class="tag">Node.js</span><span class="tag">SQLite</span><span class="tag">PostgreSQL</span></div></div>
+          <div><b style="font-size:14px">Frontend и mobile</b><div class="tags" style="margin-top:6px"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">MUI</span><span class="tag">Flutter</span></div></div>
+          <div><b style="font-size:14px">AI и данные</b><div class="tags" style="margin-top:6px"><span class="tag">OpenAI API</span><span class="tag">n8n</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">pandas</span><span class="tag">NetworkX</span><span class="tag">Streamlit</span></div></div>
+          <div><b style="font-size:14px">Интеграции и деплой</b><div class="tags" style="margin-top:6px"><span class="tag">WhatsApp Cloud API</span><span class="tag">Telegram</span><span class="tag">Bitrix24</span><span class="tag">Google Sheets</span><span class="tag">Docker</span><span class="tag">Railway</span><span class="tag">Vercel</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEARNING GOALS ============ -->
+<section id="learning">
+  <div class="wrap">
+    <div class="eyebrow">Цели</div>
+    <h2>Чему хочу научиться дальше</h2>
+    <div class="learn">
+      <div class="learn-item"><b>Надёжные LLM-агенты в продакшене</b><span>Оценка качества ответов (evals), защита от ошибок в tool-calling, память между сессиями, наблюдаемость. Цель: боты, которым бизнес доверит выручку.</span></div>
+      <div class="learn-item"><b>Безопасность и архитектура бэкенда</b><span>JWT, хеширование паролей, rate limiting, нормальная работа с секретами, переход с SQLite на PostgreSQL и Redis. Всё это пункты из чеклиста перед продом барбершопа.</span></div>
+      <div class="learn-item"><b>MLOps</b><span>Чтобы модели вроде дипломной не оставались в ноутбуке: переобучение по расписанию, мониторинг дрейфа, отдача прогнозов через API.</span></div>
+      <div class="learn-item"><b>NLP глубже регулярок</b><span>Эмбеддинги и трансформеры для извлечения и нормализации навыков. Это тема моего текущего исследования.</span></div>
+      <div class="learn-item"><b>Продукт, а не только код</b><span>Упаковать бота для записи как SaaS для салонов и барбершопов: онбординг, биллинг, мультитенантность.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Нужен бот или автоматизация?</h2>
+    <p class="muted" style="max-width:56ch">Если вы тонете в однотипных сообщениях, ручной записи или ежедневных отчётах, напишите мне. Скорее всего, это можно автоматизировать.</p>
+    <div class="contacts">
+      <a class="btn primary" href="mailto:nurdaulettastan7@gmail.com">nurdaulettastan7@gmail.com</a>
+      <a class="btn" href="https://github.com/blvckmage" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="mono muted" style="margin-top:40px">© 2026 Нурдаулет · Алматы</p>
+  </div>
+</footer>
+
+<script>
+  // theme toggle
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeBtn');
+    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = cur === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // play the chat demo when it scrolls into view
+  (function () {
+    var msgs = document.querySelectorAll('#chat .msg');
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function play() { msgs.forEach(function (m, i) { setTimeout(function () { m.classList.add('show'); }, reduce ? 0 : i * 700); }); }
+    if (!('IntersectionObserver' in window)) return play();
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { play(); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(document.getElementById('chat'));
+  })();
+</script>
+</body>
+</html>
